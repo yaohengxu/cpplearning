@@ -15,7 +15,7 @@
 | [`demos/compile_time_tmp/`](demos/compile_time_tmp/) | 编译期计算 / 模板表达力 / TMP | 13 |
 | [`demos/cpp_modern_toolkit/`](demos/cpp_modern_toolkit/) | 资源管理 / 并发 / 语法 / 标准库 | 18 |
 
-共 **31 个**自包含、可单独编译、有输出的 `.cpp` 示例，每个 demo 钉在它引入时的 C++ 标准，体现代际演进。详见 [`demos/README.md`](demos/README.md)。
+共 **32 个**自包含、可单独编译、有输出的 `.cpp` 示例，每个 demo 钉在它引入时的 C++ 标准，体现代际演进。详见 [`demos/README.md`](demos/README.md)。
 
 ### 交互式 notebook（`demos.ipynb`）
 
@@ -31,7 +31,7 @@ python3 demos/nb_build.py    # 应得「通过 57 / 失败 0」
 
 ### demo 逐个编译 notebook（`demos_run.ipynb`）
 
-**31 个** demo `.cpp` 文件逐 cell 编译运行，每个 cell 编译一个完整 demo，从上到下手动执行查看效果。按 CMakeLists.txt 的标准编译，并发 demo 自动加 `-pthread`。
+**32 个** demo `.cpp` 文件逐 cell 编译运行，每个 cell 编译一个完整 demo，从上到下手动执行查看效果。按 CMakeLists.txt 的标准编译，并发 demo 自动加 `-pthread`。
 
 ```bash
 jupyter notebook demos_run.ipynb
@@ -46,7 +46,7 @@ jupyter notebook demos_run.ipynb
 # 1. 准备工具链（GCC 13 + cmake，已装可跳过）
 ./upgrade-gcc13.sh
 
-# 2. 一键构建并运行所有 31 个 demo
+# 2. 一键构建并运行所有 32 个 demo
 cd demos
 ./build_and_run_all.sh
 ```

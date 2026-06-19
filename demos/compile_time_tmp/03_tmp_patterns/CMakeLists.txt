@@ -15,3 +15,6 @@ target_compile_features(04_crtp PRIVATE cxx_std_17)
 
 add_executable(05_expression_templates     05_expression_templates.cpp)
 target_compile_features(05_expression_templates PRIVATE cxx_std_17)
+
+add_executable(06_units_dsl               06_units_dsl.cpp)
+target_compile_features(06_units_dsl PRIVATE cxx_std_17)

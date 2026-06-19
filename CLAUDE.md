@@ -26,11 +26,11 @@ cpplearning/
 ├── 编译期计算与模板元编程.md            # 讲解：编译期计算与 TMP
 ├── upgrade-gcc13.sh                   # 环境脚本
 ├── demos.ipynb                        # 交互式 notebook：57 个特性逐 cell 编译运行
-├── demos_run.ipynb                    # 逐 cell 编译运行 31 个 demo .cpp 文件
+├── demos_run.ipynb                    # 逐 cell 编译运行 32 个 demo .cpp 文件
 ├── .gitignore                         # 忽略 build/ 及编译/IDE/Python 产物
 └── demos/
     ├── CMakeLists.txt                 # 顶层聚合（add_subdirectory 两个包）
-    ├── build_and_run_all.sh           # 一键构建+运行所有 31 个 demo
+    ├── build_and_run_all.sh           # 一键构建+运行所有 32 个 demo
     ├── gen_nb_build.py                # 从 demos.ipynb 生成 nb_build.py 验证脚本
     ├── nb_build.py                    # notebook 特性片段验证（57 个，自动生成）
     ├── README.md                      # demo 聚合导航
@@ -73,7 +73,7 @@ int main(){std::expected<int,int> e=1;return e.value();}' \
 ## 验证流程
 
 ```bash
-# 全量（推荐，应得「通过 31 / 失败 0」）
+# 全量（推荐，应得「通过 32 / 失败 0」）
 cd demos && rm -rf build && ./build_and_run_all.sh
 
 # 单包
@@ -102,6 +102,6 @@ python3 demos/nb_build.py    # 应得「通过 57 / 失败 0」
 
 - 优先**复用**已有结构与约定，新增 demo 按上面「demo 约定」走。
 - 修改讲解文档时保持现有风格（中文、代码块、动机说明）。
-- 不要破坏现有 demo 的可编译性——改完跑一次 `build_and_run_all.sh` 确认「通过 31 / 失败 0」。
+- 不要破坏现有 demo 的可编译性——改完跑一次 `build_and_run_all.sh` 确认「通过 32 / 失败 0」。
 - notebook 改完跑 `python3 demos/gen_nb_build.py && python3 demos/nb_build.py` 确认「通过 57 / 失败 0」。
 - 仅标准库，不引入第三方依赖。

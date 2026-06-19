@@ -8,14 +8,14 @@
 
 | 包 | 维度 | demo 数 | 说明 |
 |----|------|---------|------|
-| [`compile_time_tmp/`](compile_time_tmp/) | 编译期计算 / 模板表达力 / TMP | 13 | constexpr 家族、变参/fold/Concepts/Ranges、traits/SFINAE/CRTP/表达式模板 |
+| [`compile_time_tmp/`](compile_time_tmp/) | 编译期计算 / 模板表达力 / TMP | 14 | constexpr 家族、变参/fold/Concepts/Ranges、traits/SFINAE/CRTP/表达式模板/单位DSL |
 | [`cpp_modern_toolkit/`](cpp_modern_toolkit/) | 资源管理 / 并发 / 语法 / 标准库 | 18 | 移动与智能指针、thread/协程、结构化绑定/lambda/CTAD/飞船、string_view/filesystem/chrono/source_location |
 
 ## 一键构建运行全部
 
 ```bash
 cd demos
-./build_and_run_all.sh      # 构建所有包的全部 31 个 demo 并逐一运行
+./build_and_run_all.sh      # 构建所有包的全部 32 个 demo 并逐一运行
 ```
 
 或单独构建某个包（各包有自己的 `build_and_run.sh`）：

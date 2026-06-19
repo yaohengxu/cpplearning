@@ -39,3 +39,4 @@ fs_demo_tmp/
 # ── 系统 ──
 .DS_Store
 Thumbs.db
+.claude/
