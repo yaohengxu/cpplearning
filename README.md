@@ -17,6 +17,18 @@
 
 共 **31 个**自包含、可单独编译、有输出的 `.cpp` 示例，每个 demo 钉在它引入时的 C++ 标准，体现代际演进。详见 [`demos/README.md`](demos/README.md)。
 
+### 交互式 notebook（`demos.ipynb`）
+
+**56 个**特性逐 cell 编译运行，覆盖 C++11 → C++23 主要特性：auto、range-for、lambda、移动语义、智能指针、constexpr、变参模板、thread/atomic、泛型 lambda、constexpr 放宽、结构化绑定、if constexpr、fold、optional/variant/string_view/filesystem、Concepts、Ranges、协程、<=>、format、chrono、jthread、expected、enumerate、if consteval 等。
+
+```bash
+# 启动 notebook（需先安装 jupyter）
+jupyter notebook demos.ipynb
+
+# 或用脚本验证全部片段
+python3 demos/nb_build.py    # 应得「通过 56 / 失败 0」
+```
+
 ### 环境脚本
 - [`upgrade-gcc13.sh`](upgrade-gcc13.sh) —— Ubuntu 18.04 升级 g++ 到 13，支持 C++20/23
 

@@ -25,11 +25,13 @@ cpplearning/
 ├── cpp-evolution-cpp11-to-cpp26.md    # 讲解：演化全景
 ├── 编译期计算与模板元编程.md            # 讲解：编译期计算与 TMP
 ├── upgrade-gcc13.sh                   # 环境脚本
-├── demos.ipynb                        # 交互式 notebook：54 个特性逐 cell 编译运行
+├── demos.ipynb                        # 交互式 notebook：57 个特性逐 cell 编译运行
 ├── .gitignore                         # 忽略 build/ 及编译/IDE/Python 产物
 └── demos/
     ├── CMakeLists.txt                 # 顶层聚合（add_subdirectory 两个包）
     ├── build_and_run_all.sh           # 一键构建+运行所有 31 个 demo
+    ├── gen_nb_build.py                # 从 demos.ipynb 生成 nb_build.py 验证脚本
+    ├── nb_build.py                    # notebook 特性片段验证（57 个，自动生成）
     ├── README.md                      # demo 聚合导航
     ├── compile_time_tmp/              # 包1：编译期计算/模板/TMP（13 demo）
     └── cpp_modern_toolkit/            # 包2：资源管理/并发/语法/标准库（18 demo）
@@ -54,7 +56,7 @@ cpplearning/
 - `-std` 用**合并写法** `f'-std={std}'`（分离 `"-std","c++20"` 在 WSL 调用层有参数传递 bug）。
 - 并发片段传 `pthread=True`；所有片段 `stdin=DEVNULL` + `timeout` 防阻塞。
 - C++ 内联源码里中文强调用 `『』` 不用裸 `"`。
-- 添加新特性 cell 后，运行 `/tmp/validate_ipynb.py` 复核（或直接 Run All）。
+- 添加新特性 cell 后，运行 `python3 demos/gen_nb_build.py && python3 demos/nb_build.py` 复核（或直接 Run All）。
 
 ## GCC 13 不可用特性（写 demo 时规避）
 
@@ -80,9 +82,8 @@ cd demos/compile_time_tmp && ./build_and_run.sh
 g++-13 -std=c++20 -pthread some_demo.cpp -o /tmp/t && /tmp/t
 
 # notebook 特性片段验证（Python 脚本复刻 cpp() 助手逐段跑）
-# 片段源码在 /tmp/nb_build.py，生成器在 /tmp/gen_ipynb.py
-python3 /tmp/nb_build.py    # 应得「通过 54 / 失败 0」
-python3 /tmp/validate_ipynb.py  # 转录后复核，应得「通过 54 / 失败 0」
+# 验证脚本从 notebook 自动生成：demos/gen_nb_build.py → demos/nb_build.py
+python3 demos/nb_build.py    # 应得「通过 57 / 失败 0」
 ```
 
 每个 demo 的 `build_and_run.sh` 会过滤掉 `CMakeFiles/` 和 `a.out`（CMake 内部测试二进制），只统计真实 demo。
@@ -101,5 +102,5 @@ python3 /tmp/validate_ipynb.py  # 转录后复核，应得「通过 54 / 失败 
 - 优先**复用**已有结构与约定，新增 demo 按上面「demo 约定」走。
 - 修改讲解文档时保持现有风格（中文、代码块、动机说明）。
 - 不要破坏现有 demo 的可编译性——改完跑一次 `build_and_run_all.sh` 确认「通过 31 / 失败 0」。
-- notebook 改完跑一次 `validate_ipynb.py` 确认「通过 54 / 失败 0」。
+- notebook 改完跑 `python3 demos/gen_nb_build.py && python3 demos/nb_build.py` 确认「通过 57 / 失败 0」。
 - 仅标准库，不引入第三方依赖。
