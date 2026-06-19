@@ -4,14 +4,15 @@
 
 ## 仓库性质
 
-现代 C++ 学习仓库：讲解文档 + 可运行 demo，对照演示 C++11 → C++26 演化。非生产代码，目标是教学清晰、可编译可运行。
+现代 C++ 学习仓库：讲解文档 + 可运行 demo + 交互式 notebook，对照演示 C++11 → C++26 演化。非生产代码，目标是教学清晰、可编译可运行。
 
 ## 环境
 
 - **平台**：Ubuntu 18.04，通过 WSL 访问（Windows 主机用 `wsl -d Ubuntu-18.04 -e bash -c '...'` 执行命令）
 - **编译器**：GCC 13.1（`g++-13` / `g++`），支持 C++11–C++23
 - **构建**：CMake 3.16（注意：3.16 不支持 C++23 全局 `CMAKE_CXX_STANDARD`、不支持 Modules）
-- **依赖**：仅标准库
+- **Python**：3.8.10（`/usr/bin/python3`），已安装 `ipykernel` 6.29.5
+- **依赖**：仅标准库（C++ 侧）
 
 工具链安装：根目录 `upgrade-gcc13.sh`（Ubuntu 18.04 升级 g++ 到 13）。
 
@@ -24,6 +25,8 @@ cpplearning/
 ├── cpp-evolution-cpp11-to-cpp26.md    # 讲解：演化全景
 ├── 编译期计算与模板元编程.md            # 讲解：编译期计算与 TMP
 ├── upgrade-gcc13.sh                   # 环境脚本
+├── demos.ipynb                        # 交互式 notebook：54 个特性逐 cell 编译运行
+├── .gitignore                         # 忽略 build/ 及编译/IDE/Python 产物
 └── demos/
     ├── CMakeLists.txt                 # 顶层聚合（add_subdirectory 两个包）
     ├── build_and_run_all.sh           # 一键构建+运行所有 31 个 demo
@@ -41,7 +44,17 @@ cpplearning/
 5. **并发 demo**：`target_link_libraries(<tgt> PRIVATE Threads::Threads)`（顶层已 `find_package(Threads REQUIRED)`）。
 6. **避免 C++ 输入**：demo 不要 `std::cin` 读取——会吞掉 `build_and_run.sh` 的 `while read` 管道导致脚本提前停止。用固定值或命令行参数。
 7. **字符串引号**：中文文本里若要强调，用 `『』` 而非裸 `"`，避免在字符串字面量内出现未转义 `"` 导致编译错误。
-8. **不可用特性规避**：见下方清单。
+8. **mutex 安全**：同一线程内不要对同一非递归 `std::mutex` 重复加锁（`lock_guard` 锁过的 mutex 不要再给 `scoped_lock`），否则死锁。用不同 mutex 或同一 mutex 放不同作用域。
+9. **不可用特性规避**：见下方清单。
+
+## notebook 约定（`demos.ipynb`）
+
+- 每个特性单独一个 cell：**markdown**（特性名+说明+引入标准）+ **code**（`cpp(r'''...''', std='c++XX')` 内联片段）。
+- `cpp()` 助手在顶部 setup cell 定义：用 `g++-13 -std=<标准> [-pthread]` 即时编译运行。
+- `-std` 用**合并写法** `f'-std={std}'`（分离 `"-std","c++20"` 在 WSL 调用层有参数传递 bug）。
+- 并发片段传 `pthread=True`；所有片段 `stdin=DEVNULL` + `timeout` 防阻塞。
+- C++ 内联源码里中文强调用 `『』` 不用裸 `"`。
+- 添加新特性 cell 后，运行 `/tmp/validate_ipynb.py` 复核（或直接 Run All）。
 
 ## GCC 13 不可用特性（写 demo 时规避）
 
@@ -65,13 +78,28 @@ cd demos/compile_time_tmp && ./build_and_run.sh
 
 # 单文件快速验证
 g++-13 -std=c++20 -pthread some_demo.cpp -o /tmp/t && /tmp/t
+
+# notebook 特性片段验证（Python 脚本复刻 cpp() 助手逐段跑）
+# 片段源码在 /tmp/nb_build.py，生成器在 /tmp/gen_ipynb.py
+python3 /tmp/nb_build.py    # 应得「通过 54 / 失败 0」
+python3 /tmp/validate_ipynb.py  # 转录后复核，应得「通过 54 / 失败 0」
 ```
 
 每个 demo 的 `build_and_run.sh` 会过滤掉 `CMakeFiles/` 和 `a.out`（CMake 内部测试二进制），只统计真实 demo。
+
+## Git
+
+仓库已初始化（默认分支 main）。`.gitignore` 忽略 `build/`、`*.o`/`*.exe`、`CMakeFiles/`、`__pycache__/`、`.ipynb_checkpoints/`、运行时临时目录等。
+
+提交时注意：
+- `build/` 目录不会进版本库
+- 脚本 `chmod +x` 后提交（WSL 文件权限）
+- commit message 中文即可，末尾附 `Co-Authored-By: Claude <noreply@anthropic.com>`
 
 ## 修改原则
 
 - 优先**复用**已有结构与约定，新增 demo 按上面「demo 约定」走。
 - 修改讲解文档时保持现有风格（中文、代码块、动机说明）。
 - 不要破坏现有 demo 的可编译性——改完跑一次 `build_and_run_all.sh` 确认「通过 31 / 失败 0」。
+- notebook 改完跑一次 `validate_ipynb.py` 确认「通过 54 / 失败 0」。
 - 仅标准库，不引入第三方依赖。
