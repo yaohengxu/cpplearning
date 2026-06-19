@@ -47,12 +47,34 @@ using DimDiv = Dimension<D1::mass - D2::mass,
                          D1::time - D2::time>;
 
 // ── 判断两个量纲是否相同 ──
+//
+// 写法详解：
+//   std::bool_constant<expr> 等价于 std::integral_constant<bool, expr>
+//   它是一个"编译期布尔值的类型"——::value 就是 expr 的结果。
+//
+//   struct is_same_dim : std::bool_constant<...> {};
+//   继承自 bool_constant，自动获得 ::value（true 或 false）。
+//
+//   D1::mass 是 Dimension 模板里的 static constexpr int，
+//   编译器在实例化时直接用整数常量替换，不产生运行时代码。
+//
+//   && 是编译期的"逻辑与"——三个条件全部为真，整个表达式才为真。
+//
+// 效果：
+//   is_same_dim<DimSpeed, DimSpeed>::value  → true
+//   is_same_dim<DimSpeed, DimMass>::value   → false
+//
+// 用法：
+//   is_same_dim_v<DimSpeed, DimSpeed>  → true  （便捷变量模板）
+//   用于 enable_if：量纲相同才允许加减法。
+//
 template <typename D1, typename D2>
 struct is_same_dim : std::bool_constant<
     D1::mass == D2::mass &&
     D1::length == D2::length &&
     D1::time == D2::time> {};
 
+// 便捷变量模板：is_same_dim_v<D1,D2> 直接是 bool 值，省写 ::value
 template <typename D1, typename D2>
 inline constexpr bool is_same_dim_v = is_same_dim<D1, D2>::value;
 
