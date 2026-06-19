@@ -26,6 +26,7 @@ cpplearning/
 ├── 编译期计算与模板元编程.md            # 讲解：编译期计算与 TMP
 ├── upgrade-gcc13.sh                   # 环境脚本
 ├── demos.ipynb                        # 交互式 notebook：57 个特性逐 cell 编译运行
+├── demos_run.ipynb                    # 逐 cell 编译运行 31 个 demo .cpp 文件
 ├── .gitignore                         # 忽略 build/ 及编译/IDE/Python 产物
 └── demos/
     ├── CMakeLists.txt                 # 顶层聚合（add_subdirectory 两个包）

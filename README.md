@@ -19,14 +19,22 @@
 
 ### 交互式 notebook（`demos.ipynb`）
 
-**56 个**特性逐 cell 编译运行，覆盖 C++11 → C++23 主要特性：auto、range-for、lambda、移动语义、智能指针、constexpr、变参模板、thread/atomic、泛型 lambda、constexpr 放宽、结构化绑定、if constexpr、fold、optional/variant/string_view/filesystem、Concepts、Ranges、协程、<=>、format、chrono、jthread、expected、enumerate、if consteval 等。
+**57 个**特性逐 cell 编译运行，覆盖 C++11 → C++23 主要特性：auto、decltype、range-for、lambda、移动语义、智能指针、constexpr、变参模板、thread/atomic、泛型 lambda、constexpr 放宽、结构化绑定、if constexpr、fold、optional/variant/string_view/filesystem、Concepts、Ranges、协程、<=>、format、chrono、jthread、expected、enumerate、if consteval 等。
 
 ```bash
 # 启动 notebook（需先安装 jupyter）
 jupyter notebook demos.ipynb
 
 # 或用脚本验证全部片段
-python3 demos/nb_build.py    # 应得「通过 56 / 失败 0」
+python3 demos/nb_build.py    # 应得「通过 57 / 失败 0」
+```
+
+### demo 逐个编译 notebook（`demos_run.ipynb`）
+
+**31 个** demo `.cpp` 文件逐 cell 编译运行，每个 cell 编译一个完整 demo，从上到下手动执行查看效果。按 CMakeLists.txt 的标准编译，并发 demo 自动加 `-pthread`。
+
+```bash
+jupyter notebook demos_run.ipynb
 ```
 
 ### 环境脚本
