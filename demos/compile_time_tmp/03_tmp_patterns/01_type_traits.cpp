@@ -29,6 +29,12 @@ template <bool C, class T, class F>
 using my_conditional_t = typename my_conditional<C, T, F>::type;
 
 // 辅助：打印类型名（编译期不可直接拿名字，这里用 is_same 验证）
+//
+// std::is_same_v<A, B> 是 C++17 引入的变量模板（variable template），
+// 等价于 std::is_same<A, B>::value（C++11 写法），返回编译期 bool：
+//   - A 和 B 是同一类型 → true
+//   - A 和 B 不是同一类型 → false
+// 用途：在编译期或运行期验证类型变换的结果是否符合预期。
 template <class A, class B>
 void check_same(const char* label) {
     std::cout << label << ": "

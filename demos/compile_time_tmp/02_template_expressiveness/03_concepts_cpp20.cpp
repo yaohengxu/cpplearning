@@ -50,12 +50,29 @@ template <Addable T>
 T add(T a, T b) { return a + b; }
 
 // 2b) 多重要求：有 size()、可迭代、可下标访问
+//
+// requires 表达式里有三种要求：
+//   - 简单要求（无 {}）：只检查表达式能否编译通过，如 c.begin();
+//   - 复合要求（{ expr } -> constraint）：既检查表达式合法，又约束返回类型
+//   - 嵌套要求（requires 条件）：编译期布尔条件，如 requires sizeof(T) <= 4;
+//
+// { c.size() } -> std::convertible_to<std::size_t> 是复合要求，逐部分拆解：
+//   { c.size() }                         —— 要求 c.size() 调用合法（T 必须有 size() 成员）
+//   -> std::convertible_to<std::size_t>  —— 对返回类型的约束：size() 返回值必须能隐式转换为 size_t
+//
+// std::convertible_to<From, To> 定义在 <concepts> 中，等价于：
+//   std::is_convertible_v<From, To> &&
+//   requires { static_cast<To>(std::declval<From>()); };
+// 即：From 可隐式转为 To，且 static_cast 也能转。
+//
+// 对 std::vector<int>，size() 返回 size_type（即 size_t），满足约束；
+// 对 std::string，size() 同样返回 size_type，也满足。
 template <class T>
 concept Indexable = requires(T c, std::size_t i) {
-    { c.size() }  -> std::convertible_to<std::size_t>;  // size() 返回值可转 size_t
-    c.begin();                                           // 有 begin()
-    c.end();                                             // 有 end()
-    c[i];                                                // 可下标访问
+    { c.size() }  -> std::convertible_to<std::size_t>;  // 复合要求：size() 合法且返回值可转 size_t
+    c.begin();                                           // 简单要求：只要表达式合法
+    c.end();                                             // 简单要求
+    c[i];                                                // 简单要求
 };
 
 // 用 Indexable 约束的函数
