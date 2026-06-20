@@ -22,12 +22,20 @@
 cpplearning/
 ├── README.md                          # 仓库导航（用户面向）
 ├── CLAUDE.md                          # 本文件
-├── cpp-evolution-cpp11-to-cpp26.md    # 讲解：演化全景
-├── 编译期计算与模板元编程.md            # 讲解：编译期计算与 TMP
 ├── upgrade-gcc13.sh                   # 环境脚本
 ├── demos.ipynb                        # 交互式 notebook：57 个特性逐 cell 编译运行
 ├── demos_run.ipynb                    # 逐 cell 编译运行 32 个 demo .cpp 文件
 ├── .gitignore                         # 忽略 build/ 及编译/IDE/Python 产物
+├── doc/                               # 讲解文档（C++ 知识）
+│   ├── cpp-evolution-cpp11-to-cpp26.md    # 演化全景
+│   ├── 编译期计算与模板元编程.md            # 编译期计算与 TMP
+│   ├── 现代C++编译器优化详解.md            # 编译器优化
+│   ├── C++版本更新四层结构详解.md          # 版本更新四层结构
+│   ├── tmp-dsl-三层解析.md               # TMP-DSL 三层解析
+│   ├── tmp-dsl-模板与重载的关系.md        # 模板与重载
+│   ├── tmp-dsl-运算符重载与SFINAE详解.md  # 运算符重载与 SFINAE
+│   ├── tmp-dsl-tag-dispatch详解.md       # Tag Dispatch
+│   └── tmp-dsl-declval与void_t详解.md    # declval 与 void_t
 └── demos/
     ├── CMakeLists.txt                 # 顶层聚合（add_subdirectory 两个包）
     ├── build_and_run_all.sh           # 一键构建+运行所有 32 个 demo
